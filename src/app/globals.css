@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;700;900&family=Noto+Sans+JP:wght@100;300;400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@100;200;300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS & MASTER CSS
+   ============================================================ */
+:root {
+  --color-void: #030303;
+  --color-deep-black: #080808;
+  --color-burgundy: #240006;
+  --color-blood: #8B0000;
+  --color-sharingan-red: #D40000;
+  --color-hot-red: #FF1A1A;
+  --color-off-white: #E8E5E1;
+
+  --font-serif-jp: "Noto Serif JP", serif;
+  --font-sans-jp: "Noto Sans JP", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  :root {
+    --color-void: #030303;
+    --color-deep-black: #080808;
+    --color-burgundy: #240006;
+    --color-blood: #8B0000;
+    --color-sharingan-red: #D40000;
+    --color-hot-red: #FF1A1A;
+    --color-off-white: #E8E5E1;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: hidden;
+  background-color: #030303;
+  color: #E8E5E1;
+}
+
+body {
+  background-color: #030303;
+  color: #E8E5E1;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (hover: none) {
+  body {
+    cursor: auto;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: #030303;
+}
+::-webkit-scrollbar-thumb {
+  background: #8B0000;
+  border-radius: 2px;
+}
+
+/* Scanlines & Film Grain Overlay */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.25) 2px,
+    rgba(0, 0, 0, 0.25) 4px
+  );
+  background-size: 100% 4px;
+}
+
+.bg-radial-vignette {
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 50%,
+    transparent 35%,
+    rgba(3, 3, 3, 0.85) 100%
+  );
+}
+
+.bg-radial-red-glow {
+  background: radial-gradient(
+    ellipse 60% 60% at 50% 50%,
+    rgba(212, 0, 0, 0.12) 0%,
+    rgba(36, 0, 6, 0.05) 50%,
+    transparent 80%
+  );
+}
+
+/* Selection */
+::selection {
+  background: rgba(212, 0, 0, 0.4);
+  color: #E8E5E1;
+}
+
+:focus-visible {
+  outline: 1px solid #FF1A1A;
+  outline-offset: 4px;
+}
+
+/* Text glow utilities */
+.text-glow-red {
+  text-shadow: 0 0 20px rgba(212, 0, 0, 0.6), 0 0 40px rgba(139, 0, 0, 0.4);
+}
+
+.text-glow-hot {
+  text-shadow: 0 0 15px rgba(255, 26, 26, 0.8), 0 0 35px rgba(212, 0, 0, 0.5);
+}
+
+/* Typography helper classes */
+.font-serif-jp {
+  font-family: var(--font-serif-jp);
+}
+
+.font-sans-jp {
+  font-family: var(--font-sans-jp);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  body {
+    cursor: auto;
+  }
+}

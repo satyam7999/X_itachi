@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+/.pnpm
+/.yarn
+
+# Next.js build output
+/.next/
+/out/
+/build/
+/dist/
+/coverage/
+
+# temp build
+/temp-build/
+
+# environment variables
+.env
+.env*.local
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Lock files if unwanted (keep package-lock.json tracked)
